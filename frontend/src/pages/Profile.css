@@ -158,7 +158,7 @@
   gap: 20px;
 }
 
-.form-title {
+.profile-form-title {
   font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
   font-weight: 600;
@@ -168,13 +168,13 @@
   border-bottom: 2px solid #dcdfd8;
 }
 
-.form-group {
+.profile-form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.form-label {
+.profile-form-label {
   font-size: 13px;
   font-weight: 600;
   color: #6e6a62;
@@ -182,7 +182,7 @@
   letter-spacing: 0.5px;
 }
 
-.form-input {
+.profile-form-input {
   font-family: "Inter", sans-serif;
   font-size: 15px;
   padding: 12px 14px;
@@ -191,26 +191,28 @@
   background: #fbfaf7;
   color: #221d1a;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.form-input::placeholder {
+.profile-form-input::placeholder {
   color: #a19c92;
 }
 
-.form-input:focus {
+.profile-form-input:focus {
   outline: none;
   border-color: #d9a441;
   box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.18);
 }
 
-.form-actions {
+.profile-form-actions {
   display: flex;
   gap: 12px;
   margin-top: 10px;
 }
 
 /* Buttons */
-.btn {
+.profile-btn {
   padding: 12px 24px;
   font-size: 14px;
   font-weight: 600;
@@ -227,57 +229,57 @@
   flex: 1;
 }
 
-.btn-primary {
+.profile-btn-primary {
   background: #d9a441;
   color: #241c0a;
   border: 1px solid #d9a441;
   box-shadow: 0 4px 12px rgba(217, 164, 65, 0.15);
 }
 
-.btn-primary:hover {
+.profile-btn-primary:hover {
   background: #b98430;
   border-color: #b98430;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(217, 164, 65, 0.2);
 }
 
-.btn-secondary {
+.profile-btn-secondary {
   background: #fbfaf7;
   color: #b98430;
   border: 1px solid #d9a441;
 }
 
-.btn-secondary:hover {
+.profile-btn-secondary:hover {
   background: #f6f5f2;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(217, 164, 65, 0.1);
 }
 
-.btn-danger {
+.profile-btn-danger {
   background: rgba(200, 76, 57, 0.12);
   color: #c84c39;
   border: 1px solid #c84c39;
 }
 
-.btn-danger:hover {
+.profile-btn-danger:hover {
   background: rgba(200, 76, 57, 0.2);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(200, 76, 57, 0.15);
 }
 
-.btn-outline {
+.profile-btn-outline {
   background: #fff;
   color: #b98430;
   border: 1px solid #d9a441;
 }
 
-.btn-outline:hover {
+.profile-btn-outline:hover {
   background: #fbfaf7;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(217, 164, 65, 0.1);
 }
 
-.btn:focus-visible {
+.profile-btn:focus-visible {
   outline: 2px solid #221d1a;
   outline-offset: 2px;
 }
@@ -326,6 +328,55 @@
   font-weight: 500;
 }
 
+/* Action buttons on the main profile card */
+.profile-action-btn {
+  width: 100%;
+  height: 42px;
+  padding: 8px 16px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Edit Profile */
+.profile-edit-btn {
+  background: #d8a33a;
+  color: #222;
+  border: none;
+  box-shadow: 0 3px 8px rgba(216,163,58,0.25);
+}
+
+.profile-edit-btn:hover {
+  background: #c79228;
+}
+
+/* Change Password */
+.profile-password-btn {
+  background: #fff;
+  color: #c79228;
+  border: 1.5px solid #d8a33a;
+  box-shadow: 0 3px 8px rgba(216,163,58,0.12);
+}
+
+.profile-password-btn:hover {
+  background: #fff8ea;
+}
+
+/* Logout */
+.profile-logout-btn {
+  background: #fdecec;
+  color: #d9534f;
+  border: 1.5px solid #f3b5b5;
+  box-shadow: 0 3px 8px rgba(217,83,79,0.12);
+}
+
+.profile-logout-btn:hover {
+  background: #f9d6d6;
+}
+
 /* Responsive Design */
 @media (max-width: 600px) {
   .profile-page {
@@ -371,16 +422,16 @@
     flex-direction: column;
   }
 
-  .btn {
+  .profile-btn {
     flex: 1;
     min-height: 44px;
   }
 
-  .form-actions {
+  .profile-form-actions {
     flex-direction: column;
   }
 
-  .form-title {
+  .profile-form-title {
     font-size: 20px;
   }
 }
@@ -418,12 +469,12 @@
     font-size: 14px;
   }
 
-  .btn {
+  .profile-btn {
     padding: 11px 16px;
     font-size: 13px;
   }
 
-  .form-input {
+  .profile-form-input {
     padding: 10px 12px;
     font-size: 14px;
   }
@@ -432,54 +483,4 @@
     padding: 12px 14px;
     font-size: 13px;
   }
-}
-
-.action-btn {
-  width: 100%;
-  height: 42px;          /* Pehle 48px tha */
-  padding: 8px 16px;
-  margin-bottom: 10px;
-
-  font-size: 15px;
-  font-weight: 600;
-
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-/* Edit Profile */
-.edit-btn {
-  background: #d8a33a;
-  color: #222;
-  border: none;
-  box-shadow: 0 3px 8px rgba(216,163,58,0.25);
-}
-
-.edit-btn:hover {
-  background: #c79228;
-}
-
-/* Change Password */
-.password-btn {
-  background: #fff;
-  color: #c79228;
-  border: 1.5px solid #d8a33a;
-  box-shadow: 0 3px 8px rgba(216,163,58,0.12);
-}
-
-.password-btn:hover {
-  background: #fff8ea;
-}
-
-/* Logout */
-.logout-btn {
-  background: #fdecec;
-  color: #d9534f;
-  border: 1.5px solid #f3b5b5;
-  box-shadow: 0 3px 8px rgba(217,83,79,0.12);
-}
-
-.logout-btn:hover {
-  background: #f9d6d6;
 }

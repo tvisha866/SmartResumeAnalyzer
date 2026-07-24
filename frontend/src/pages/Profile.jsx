@@ -122,6 +122,7 @@ function Profile() {
 
     try {
       const token = localStorage.getItem("token");
+
       await api.post(
         "users/change-password/",
         {
@@ -129,7 +130,9 @@ function Profile() {
           new_password: passwordData.newPassword,
         },
         {
-          headers: { Authorization: `Token ${token}` },
+          headers: {
+            Authorization: `Token ${token}`,
+          },
         }
       );
 
@@ -177,7 +180,7 @@ function Profile() {
         <div className="profile-container">
           <div className="profile-error">
             <p className="error-message">{error}</p>
-            <button className="btn btn-primary" onClick={() => navigate("/")}>
+            <button className="profile-btn profile-btn-primary" onClick={() => navigate("/")}>
               Go Home
             </button>
           </div>
@@ -226,18 +229,18 @@ function Profile() {
 
             <div className="profile-actions">
               <button
-                className="action-btn edit-btn"
+                className="profile-action-btn profile-edit-btn"
                 onClick={() => setEditMode(true)}
               >
                 Edit Profile
               </button>
               <button
-                className="action-btn password-btn"
+                className="profile-action-btn profile-password-btn"
                 onClick={() => setChangePasswordMode(true)}
               >
                 Change Password
               </button>
-              <button className="action-btn logout-btn" onClick={handleLogout}>
+              <button className="profile-action-btn profile-logout-btn" onClick={handleLogout}>
                 Logout
               </button>
             </div>
@@ -247,27 +250,27 @@ function Profile() {
         {/* Edit Profile Form */}
         {editMode && (
           <div className="profile-card">
-            <h2 className="form-title">Edit Profile</h2>
+            <h2 className="profile-form-title">Edit Profile</h2>
             <form onSubmit={handleEditSubmit} className="profile-form">
-              <div className="form-group">
-                <label className="form-label">Email</label>
+              <div className="profile-form-group">
+                <label className="profile-form-label">Email</label>
                 <input
                   type="email"
                   name="email"
-                  className="form-input"
+                  className="profile-form-input"
                   value={formData.email}
                   onChange={handleEditChange}
                   required
                 />
               </div>
 
-              <div className="form-actions">
-                <button type="submit" className="btn btn-primary">
+              <div className="profile-form-actions">
+                <button type="submit" className="profile-btn profile-btn-primary">
                   Save Changes
                 </button>
                 <button
                   type="button"
-                  className="btn btn-outline"
+                  className="profile-btn profile-btn-outline"
                   onClick={() => {
                     setEditMode(false);
                     setFormData({
@@ -285,14 +288,14 @@ function Profile() {
         {/* Change Password Form */}
         {changePasswordMode && (
           <div className="profile-card">
-            <h2 className="form-title">Change Password</h2>
+            <h2 className="profile-form-title">Change Password</h2>
             <form onSubmit={handlePasswordSubmit} className="profile-form">
-              <div className="form-group">
-                <label className="form-label">Current Password</label>
+              <div className="profile-form-group">
+                <label className="profile-form-label">Current Password</label>
                 <input
                   type="password"
                   name="oldPassword"
-                  className="form-input"
+                  className="profile-form-input"
                   placeholder="Enter 4-6 digit PIN"
                   value={passwordData.oldPassword}
                   onChange={handlePasswordChange}
@@ -301,12 +304,12 @@ function Profile() {
                 />
               </div>
 
-              <div className="form-group">
-                <label className="form-label">New Password</label>
+              <div className="profile-form-group">
+                <label className="profile-form-label">New Password</label>
                 <input
                   type="password"
                   name="newPassword"
-                  className="form-input"
+                  className="profile-form-input"
                   placeholder="Enter 4-6 digit PIN"
                   value={passwordData.newPassword}
                   onChange={handlePasswordChange}
@@ -315,12 +318,12 @@ function Profile() {
                 />
               </div>
 
-              <div className="form-group">
-                <label className="form-label">Confirm New Password</label>
+              <div className="profile-form-group">
+                <label className="profile-form-label">Confirm New Password</label>
                 <input
                   type="password"
                   name="confirmPassword"
-                  className="form-input"
+                  className="profile-form-input"
                   placeholder="Re-enter 4-6 digit PIN"
                   value={passwordData.confirmPassword}
                   onChange={handlePasswordChange}
@@ -329,13 +332,13 @@ function Profile() {
                 />
               </div>
 
-              <div className="form-actions">
-                <button type="submit" className="btn btn-primary">
+              <div className="profile-form-actions">
+                <button type="submit" className="profile-btn profile-btn-primary">
                   Update Password
                 </button>
                 <button
                   type="button"
-                  className="btn btn-outline"
+                  className="profile-btn profile-btn-outline"
                   onClick={() => {
                     setChangePasswordMode(false);
                     setPasswordData({

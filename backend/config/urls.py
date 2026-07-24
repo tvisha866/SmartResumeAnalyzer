@@ -32,6 +32,7 @@ urlpatterns = [
     path("api/jobs/", include("jobs.urls")),
     path("", include("resume.urls")),
     path("api/upload-resume/", upload_resume),
+    
 ]
 
 if settings.DEBUG:

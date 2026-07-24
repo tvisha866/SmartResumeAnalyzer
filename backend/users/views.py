@@ -3,9 +3,38 @@ from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 from rest_framework.authtoken.models import Token
 import json
+from django.contrib.auth.models import User
 
 User = get_user_model()
 
+@csrf_exempt
+def change_password(request):
+
+    if request.method != "POST":
+        return JsonResponse({"error": "Invalid request"}, status=400)
+
+    token = request.headers.get("Authorization")
+
+    if not token:
+        return JsonResponse({"error": "Token missing"}, status=401)
+
+    token = token.replace("Token ", "")
+
+    try:
+        token_obj = Token.objects.get(key=token)
+        user = token_obj.user
+    except Token.DoesNotExist:
+        return JsonResponse({"error": "Invalid Token"}, status=401)
+
+    data = json.loads(request.body)
+
+    if not user.check_password(data["old_password"]):
+        return JsonResponse({"error": "Current password is incorrect"}, status=400)
+
+    user.set_password(data["new_password"])
+    user.save()
+
+    return JsonResponse({"message": "Password changed successfully"})
 
 @csrf_exempt
 def login_user(request):
@@ -20,7 +49,10 @@ def login_user(request):
     if existing is None:
         return JsonResponse({"error": "User not found"}, status=404)
 
-    user = authenticate(username=existing.username, password=password)
+    user = authenticate(
+        username=email,
+        password=password
+    )
     if user is None:
         return JsonResponse({"error": "Incorrect password"}, status=401)
 
@@ -54,7 +86,11 @@ def register_user(request):
         username = f"{base_username}{suffix}"
         suffix += 1
 
-    user = User.objects.create_user(username=username, password=password, email=email)
+    user = User.objects.create_user(
+    username=email,
+    email=email,
+    password=password
+)
     token, _ = Token.objects.get_or_create(user=user)
     return JsonResponse({
         "message": "Registration Successful",

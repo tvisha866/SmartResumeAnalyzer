@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import "./UploadResume.css";
@@ -10,6 +10,16 @@ function UploadResume() {
   const [messageType, setMessageType] = useState("");
   const navigate = useNavigate();
 
+  // Check auth as soon as this page loads, not just on submit.
+  // Without this, a logged-out user who reaches this route still
+  // sees the upload form and only gets redirected after clicking submit.
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/login", { replace: true });
+    }
+  }, [navigate]);
+
   const handleFileChange = (e) => {
     const selectedFile = e.target.files?.[0];
     if (selectedFile) {
@@ -19,50 +29,50 @@ function UploadResume() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!file) {
-      setMessage("Please select a resume.");
-      setMessageType("error");
-      return;
-    }
+  if (!file) {
+    setMessage("Please select a resume.");
+    setMessageType("error");
+    return;
+  }
 
-    const token = localStorage.getItem("token");
+  const token = localStorage.getItem("token");
 
-    if (!token) {
-      navigate("/login");
-      return;
-    }
+  if (!token) {
+    navigate("/login");
+    return;
+  }
 
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const formData = new FormData();
-      formData.append("resume", file);
+    const formData = new FormData();
+    formData.append("resume", file);
 
-      await api.post(
-        "resume/upload-resume/",
-        formData,
-        {
-          headers: {
-            Authorization: `Token ${token}`,
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
+    await api.post(
+      "resume/upload-resume/",
+      formData,
+      {
+        headers: {
+          Authorization: `Token ${token}`,
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
 
-      setMessage("Resume uploaded successfully!");
-      navigate("/analysis");
+    setMessage("Resume uploaded successfully!");
+    navigate("/analysis");
 
-    } catch (err) {
-      console.log(err);
-      console.log(err.response);
-      console.log(err.response?.data);
-      setMessage("Upload failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  } catch (err) {
+    console.log(err);
+    console.log(err.response);
+    console.log(err.response?.data);
+    setMessage("Upload failed.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   function formatFileSize(bytes) {
     if (bytes < 1024) return `${bytes} B`;
