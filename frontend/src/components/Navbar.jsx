@@ -15,6 +15,10 @@ export default function Navbar() {
 
   const handleLogout = () => {
     localStorage.removeItem("user");
+<<<<<<< HEAD
+=======
+    localStorage.removeItem("token");
+>>>>>>> main
     navigate("/login");
   };
 

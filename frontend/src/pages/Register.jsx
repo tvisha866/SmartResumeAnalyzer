@@ -14,16 +14,52 @@ function Register() {
     e.preventDefault();
 
     try {
+<<<<<<< HEAD
+=======
+      // Step 1: create the account
+>>>>>>> main
       await api.post("users/register/", {
         name,
         email,
         password,
       });
 
+<<<<<<< HEAD
       navigate("/");
     } catch (error) {
       alert("Registration Failed");
       console.error(error);
+=======
+      // Step 2: auto-login with the same credentials to get token + user
+      const loginResponse = await api.post("users/login/", {
+        email,
+        password,
+      });
+      const data = loginResponse.data;
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      // Step 3: go home, already logged in
+      navigate("/");
+    } catch (error) {
+      const backendMessage =
+        error.response?.data?.message ||
+        error.response?.data?.error ||
+        error.response?.data?.detail;
+
+      if (backendMessage) {
+        alert(backendMessage);
+      } else if (error.response?.status === 400) {
+        alert("Please check your details and try again.");
+      } else if (!error.response) {
+        alert("Network error — please check your connection and try again.");
+      } else {
+        alert("Registration failed. Please try again.");
+      }
+
+      console.error("Registration error:", error.response?.data || error);
+>>>>>>> main
     }
   };
 
@@ -90,4 +126,8 @@ function Register() {
   );
 }
 
+<<<<<<< HEAD
 export default Register;
+=======
+export default Register;
+>>>>>>> main
